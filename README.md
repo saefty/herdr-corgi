@@ -194,6 +194,10 @@ block draws nothing:
 
 To open it any time, bind a key to `mod.open {"name": "corgi"}`.
 
+The same block runs `corgi.tab-here`: a new tab in the folder of the focused terminal, so a shell next to an agent
+starts in that agent's worktree. Bind it in place of Herdr's own `tab.new`, which starts in the space's folder:
+`"cmd-t": "corgi.tab-here"`.
+
 ## Develop a mod
 
 The mod's git checkout is the source; you edit the live folder in `~/.config/herdr-app/mods/<mod>`, where Herdr

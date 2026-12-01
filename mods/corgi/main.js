@@ -12,7 +12,7 @@
 // runs the row's commands. Corgi knows none of those mods; with no provider there is no such section.
 import { View, div, image } from "gpui-kit";
 import { v_flex, h_flex, TextView } from "gpui-base";
-import { exec, notify, props, closeOverlay, run, shared, setShared, theme } from "herdr";
+import { exec, notify, props, closeOverlay, run, shared, setShared, theme, nextCommand, focused } from "herdr";
 import { HOUR, due, readStatus, decide, shortDate, entries } from "./updater.js";
 
 const LOGO = "mods/corgi/logo.png"; // paths are relative to the Herdr home
@@ -40,6 +40,8 @@ export default class Corgi extends View {
     const tick = (cx) => { if (due(shared(KEY)?.at, Date.now())) this.check(cx, true); };
     cx.timer.every(HOUR, tick);
     tick(cx);
+    // corgi.tab-here: a new tab in the folder of the focused terminal (an agent's worktree), not the space's folder.
+    cx.spawn(async () => { for (;;) { if (String(await nextCommand()) === "tab-here") { const cwd = focused()?.cwd; run("tab.new", cwd ? { folder: cwd } : {}); } } });
   }
 
   check(cx, background) {
